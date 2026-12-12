@@ -1,0 +1,8 @@
+node_modules/
+dist/
+# MediaPipe models are downloaded by `npm install` (scripts/fetch-model.js)
+models/*.tflite
+models/*.task
+.DS_Store
+*.log
+.claude/

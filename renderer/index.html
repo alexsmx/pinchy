@@ -1,0 +1,56 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Pinchy</title>
+<style>
+  html, body { margin: 0; width: 100%; height: 100%; overflow: hidden; background: transparent; user-select: none; -webkit-user-select: none; }
+  canvas { position: absolute; left: 0; top: 0; image-rendering: pixelated; }
+  #bubble { position: absolute; left: 50%; bottom: 122px; transform: translateX(-50%) scale(.6); transform-origin: 50% 100%; opacity: 0;
+    transition: opacity .18s, transform .18s; max-width: 300px; min-width: 90px; box-sizing: border-box; pointer-events: none;
+    background: #fffaf3; color: #2b1b17; border: 3px solid #2b1b17; border-radius: 12px; padding: 7px 10px 8px; text-align: center;
+    font: 600 13px/1.25 -apple-system, "SF Pro Text", system-ui, sans-serif; box-shadow: 3px 3px 0 rgba(43,27,23,.25); }
+  #bubble.on { opacity: 1; transform: translateX(-50%) scale(1); }
+  #bubble::after { content: ""; position: absolute; left: 50%; bottom: -10px; margin-left: -6px; width: 12px; height: 12px; background: #fffaf3;
+    border-right: 3px solid #2b1b17; border-bottom: 3px solid #2b1b17; transform: rotate(45deg); }
+  .surf-ceiling #bubble { bottom: auto; top: 126px; transform-origin: 50% 0; }
+  .surf-ceiling #bubble::after { bottom: auto; top: -10px; transform: rotate(225deg); }
+  .surf-left #bubble { left: 130px; bottom: auto; top: 50%; max-width: 202px; transform: translateY(-50%) scale(.6); transform-origin: 0 50%; }
+  .surf-left #bubble.on { transform: translateY(-50%) scale(1); }
+  .surf-left #bubble::after { left: -10px; bottom: 50%; margin: 0 0 -6px 0; transform: rotate(135deg); }
+  .surf-right #bubble { left: auto; right: 130px; bottom: auto; top: 50%; max-width: 202px; transform: translateY(-50%) scale(.6); transform-origin: 100% 50%; }
+  .surf-right #bubble.on { transform: translateY(-50%) scale(1); }
+  .surf-right #bubble::after { left: auto; right: -10px; bottom: 50%; margin: 0 0 -6px 0; transform: rotate(-45deg); }
+  .surf-ceiling #chat { bottom: auto; top: 128px; }
+  .surf-left #chat { left: 104px; right: 6px; bottom: 118px; } .surf-right #chat { right: 104px; left: 6px; bottom: 118px; }
+  #robo { font: 700 10.5px/1.2 ui-monospace, Menlo, monospace; color: #0f8f86; letter-spacing: .4px; margin-bottom: 3px; word-break: break-word; }
+  #cap { word-break: break-word; }
+  #chat { position: absolute; left: 20px; right: 20px; bottom: 124px; display: none; }
+  #chat input { width: 100%; box-sizing: border-box; border: 3px solid #2b1b17; border-radius: 10px; padding: 7px 9px; font: 600 13px -apple-system, system-ui; background: #fffaf3; color: #2b1b17; outline: none; }
+  #look { position: absolute; width: 26px; height: 22px; padding: 0; border: none; background: transparent; cursor: pointer; opacity: .5; transition: opacity .15s, transform .15s; }
+  #look:hover { opacity: 1; transform: scale(1.2); }
+  #look::before, #look::after { content: ""; position: absolute; top: 2px; bottom: 2px; width: 7px; border: 3px solid #fff6ec; filter: drop-shadow(0 0 1.5px #2b1b17) drop-shadow(0 0 1.5px #2b1b17); }
+  #look::before { left: 1px; border-right: none; } #look::after { right: 1px; border-left: none; }
+  #look i { position: absolute; left: 10px; top: 8px; width: 6px; height: 6px; border-radius: 50%; background: #4FD1C5; box-shadow: 0 0 0 1.5px #2b1b17; }
+  #pomo { position: absolute; min-width: 44px; white-space: nowrap; height: 22px; padding: 0 5px 0 3px; display: flex; align-items: center; gap: 3px; cursor: pointer; opacity: .6;
+    background: #fffaf3; color: #2b1b17; border: 2.5px solid #2b1b17; border-radius: 11px; font: 800 11px/1 ui-monospace, Menlo, monospace; transition: opacity .15s, transform .15s; }
+  #pomo:hover { opacity: 1; transform: scale(1.15); }
+  #pomo .face { flex: none; width: 12px; height: 12px; border-radius: 50%; border: 2px solid currentColor; position: relative; }
+  #pomo .face::before { content: ""; position: absolute; left: 4px; top: 1px; width: 2px; height: 4px; background: currentColor; }
+  #pomo .face::after { content: ""; position: absolute; left: 4px; top: 4px; width: 4px; height: 2px; background: currentColor; }
+  #pomo.run { opacity: 1; background: #E2714B; color: #fff; }
+  #pomo.blink { opacity: 1; animation: pomoblink .9s steps(2) infinite; }
+  @keyframes pomoblink { 50% { background: #FFD84D; transform: scale(1.18); } }
+  video { position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
+</style>
+</head>
+<body>
+<canvas id="c" width="340" height="270"></canvas>
+<div id="bubble"><div id="robo"></div><div id="cap"></div></div>
+<button id="pomo" title="Start a pomodoro"><span class="face"></span><span id="pomon">25</span></button>
+<button id="look" title="Show Pinchy something on your screen"><i></i></button>
+<div id="chat"><input id="chatin" placeholder="Say something to Pinchy…" maxlength="200"></div>
+<video id="cam" autoplay playsinline muted></video>
+<script type="module" src="app.js"></script>
+</body>
+</html>

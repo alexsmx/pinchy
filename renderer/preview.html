@@ -1,0 +1,5 @@
+<!doctype html><meta charset="utf-8"><title>What Pinchy sees</title>
+<style>body{margin:0;background:#1d1512;color:#fff6ec;font:600 13px -apple-system,system-ui;text-align:center}video{width:100%;transform:scaleX(-1);display:block}p{margin:8px 12px}</style>
+<video id="v" autoplay playsinline muted></video>
+<p>Pinchy can only notice you, your waves and your thumbs when your head, shoulders and hand are inside this picture. Tilt the screen or move the laptop until they are. Nothing here is recorded.</p>
+<script>navigator.mediaDevices.getUserMedia({video:{width:{ideal:640},height:{ideal:360},aspectRatio:{ideal:16/9}}}).then(s=>{document.getElementById('v').srcObject=s}).catch(e=>{document.body.append('Camera unavailable: '+e.message)});</script>

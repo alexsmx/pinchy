@@ -1,0 +1,23 @@
+* { box-sizing: border-box; }
+body { margin: 0; background: #FFF6EC; color: #2B1B17; font: 14px/1.45 -apple-system, "SF Pro Text", system-ui, sans-serif; }
+main { padding: 14px 16px 18px; display: flex; flex-direction: column; gap: 12px; min-height: 100vh; }
+h1 { font-size: 15px; margin: 0; display: flex; align-items: center; gap: 8px; }
+h1 small { font-weight: 500; color: #8a6f63; font-size: 12px; margin-left: auto; }
+.shot { border: 3px solid #2B1B17; border-radius: 10px; overflow: hidden; background: #fff; max-height: 190px; display: flex; justify-content: center; }
+.shot img { max-width: 100%; max-height: 184px; object-fit: contain; display: block; }
+.row { display: flex; gap: 8px; flex-wrap: wrap; }
+button { font: 600 13px -apple-system, system-ui; color: #2B1B17; background: #fff; border: 2.5px solid #2B1B17; border-radius: 9px; padding: 7px 11px; cursor: pointer; box-shadow: 2px 2px 0 rgba(43,27,23,.22); }
+button:hover { background: #FFE3D3; } button:active { transform: translate(1px, 1px); box-shadow: 1px 1px 0 rgba(43,27,23,.22); }
+button.primary { background: #E2714B; color: #fff; } button.primary:hover { background: #cf623e; }
+button.small { padding: 4px 9px; font-size: 12px; box-shadow: none; border-width: 2px; }
+button:disabled { opacity: .45; cursor: default; }
+input[type=text] { flex: 1; min-width: 0; border: 2.5px solid #2B1B17; border-radius: 9px; padding: 7px 10px; font: 14px -apple-system, system-ui; background: #fff; color: #2B1B17; outline: none; }
+input[type=text]:focus { border-color: #E2714B; }
+.card { background: #fff; border: 2.5px solid #2B1B17; border-radius: 10px; padding: 10px 12px; white-space: pre-wrap; word-break: break-word; user-select: text; -webkit-user-select: text; position: relative; }
+.card .tools { display: flex; justify-content: flex-end; gap: 6px; margin-top: 8px; }
+.hint { color: #8a6f63; font-size: 12.5px; }
+.warn { background: #FFE9A8; border: 2px solid #2B1B17; border-radius: 9px; padding: 8px 10px; font-size: 12.5px; }
+.err { background: #FFD3CC; border: 2px solid #2B1B17; border-radius: 9px; padding: 8px 10px; user-select: text; -webkit-user-select: text; }
+.thinking::after { content: "▍"; animation: bl 1s steps(2) infinite; color: #E2714B; } @keyframes bl { 50% { opacity: 0; } }
+.mem img { max-width: 100%; max-height: 110px; border-radius: 6px; border: 2px solid #2B1B17; display: block; margin-bottom: 8px; }
+.mem time { font-size: 12px; color: #8a6f63; }

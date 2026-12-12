@@ -1,0 +1,45 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Pinchy looked at this</title><link rel="stylesheet" href="popup.css"></head>
+<body><main>
+  <h1>🦀 What should I do with this? <small id="model"></small></h1>
+  <div class="shot"><img id="img" alt="Your selected screen region"></div>
+  <div id="warn" class="warn" hidden>If this picture shows only your wallpaper, macOS is blocking screen capture. Allow <b>Pinchy</b> under Privacy &amp; Security → Screen &amp; System Audio Recording, then quit and reopen Pinchy. <button class="small" id="perm">Open settings</button></div>
+  <div class="row">
+    <button class="primary" data-mode="reply">💬 Suggest a reply</button>
+    <button data-mode="explain">🔎 Explain it</button>
+    <button data-mode="remember">🧠 Remember this</button>
+    <button id="again" title="Select a different region">📷 New capture</button>
+  </div>
+  <div class="row"><input type="text" id="q" placeholder="…or ask anything about it" maxlength="400"><button id="ask">Ask</button></div>
+  <div id="out"><div class="hint">Pick an action. Everything stays on this Mac: the picture goes only to your local Ollama model.</div></div>
+</main>
+<script>
+const api = window.pinchy, $ = (id) => document.getElementById(id), out = $('out');
+let cur = 0, text = '', busy = false, mode = null;
+const copyBtn = (t, label = 'Copy') => { const b = document.createElement('button'); b.className = 'small'; b.textContent = label; b.onclick = () => { api.send('copy', t); b.textContent = 'Copied ✓'; setTimeout(() => (b.textContent = label), 1400); }; return b; };
+const card = (t, extra) => { const c = document.createElement('div'); c.className = 'card'; c.textContent = t; const tools = document.createElement('div'); tools.className = 'tools'; tools.append(copyBtn(t)); if (extra) tools.prepend(extra); c.append(tools); return c; };
+function setBusy(b) { busy = b; document.querySelectorAll('button[data-mode], #ask').forEach((x) => (x.disabled = b)); }
+function ask(m, question) {
+  if (busy) return; mode = m; text = ''; cur = 0; setBusy(true);
+  out.innerHTML = '<div class="card thinking" id="live"></div><div class="hint">Looking… the first answer can take 10–30 seconds while the model loads.</div>';
+  api.send('vision-ask', { mode: m, question });
+}
+document.querySelectorAll('button[data-mode]').forEach((b) => (b.onclick = () => ask(b.dataset.mode)));
+$('ask').onclick = () => { const q = $('q').value.trim(); if (q) ask('ask', q); };
+$('q').addEventListener('keydown', (e) => { if (e.key === 'Enter') $('ask').click(); });
+$('again').onclick = () => api.send('vision-new');
+$('perm').onclick = () => api.send('open-screen-settings');
+api.on('vision-init', (d) => {
+  $('img').src = d.img; $('model').textContent = d.model ? 'local model: ' + d.model : 'no vision model'; $('warn').hidden = d.screenOk; setBusy(false);
+  out.innerHTML = d.model ? '<div class="hint">Pick an action. Everything stays on this Mac: the picture goes only to your local Ollama model.</div>' : `<div class="err">No vision model is installed in Ollama. In a terminal run:  ollama pull ${d.wanted}</div>`;
+  if (d.mode && d.model) ask(d.mode);
+});
+api.on('vision-chunk', (d) => { if (cur && d.id !== cur) return; cur = d.id; text += d.text; const l = $('live'); if (l) l.textContent = text; });
+api.on('vision-done', (d) => {
+  setBusy(false); out.innerHTML = ''; const t = (d.text || '').trim();
+  if (!t) { out.innerHTML = '<div class="err">The model returned nothing. Try again or ask a more specific question.</div>'; return; }
+  const items = d.mode === 'reply' ? t.split(/\n(?=\s*\d+[.)]\s)/).map((s) => s.replace(/^\s*\d+[.)]\s*/, '').replace(/^["“]|["”]$/g, '').trim()).filter(Boolean) : [];
+  if (items.length >= 2) items.forEach((i) => out.append(card(i))); else out.append(card(t));
+  if (d.saved) { const h = document.createElement('div'); h.className = 'hint'; h.textContent = "Saved. Find it later under Pinchy's memories in the 🦀 menu, or ask Pinchy about it."; out.append(h); }
+});
+api.on('vision-error', (d) => { setBusy(false); out.innerHTML = ''; const e = document.createElement('div'); e.className = 'err'; e.textContent = d.error; out.append(e); });
+</script></body></html>

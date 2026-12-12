@@ -1,0 +1,24 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Pinchy's memories</title><link rel="stylesheet" href="popup.css"></head>
+<body><main>
+  <h1>🧠 Things you asked me to remember</h1>
+  <div class="row"><input type="text" id="f" placeholder="Search…"></div>
+  <div id="list"></div>
+</main>
+<script>
+const api = window.pinchy, list = document.getElementById('list'), f = document.getElementById('f'); let all = [];
+function render() {
+  const q = f.value.trim().toLowerCase(); list.innerHTML = '';
+  const items = all.filter((m) => !q || m.text.toLowerCase().includes(q));
+  if (!items.length) { list.innerHTML = `<div class="hint">${all.length ? 'Nothing matches.' : 'Nothing yet. Click the [ ] above Pinchy, select part of your screen and choose “Remember this”.'}</div>`; return; }
+  for (const m of items) {
+    const c = document.createElement('div'); c.className = 'card mem'; c.style.marginBottom = '10px';
+    const t = document.createElement('time'); t.textContent = new Date(m.at).toLocaleString([], { dateStyle: 'medium', timeStyle: 'short' });
+    const body = document.createElement('div'); body.textContent = m.text;
+    const tools = document.createElement('div'); tools.className = 'tools';
+    const cp = document.createElement('button'); cp.className = 'small'; cp.textContent = 'Copy'; cp.onclick = () => { api.send('copy', m.text); cp.textContent = 'Copied ✓'; setTimeout(() => (cp.textContent = 'Copy'), 1400); };
+    const del = document.createElement('button'); del.className = 'small'; del.textContent = 'Forget'; del.onclick = () => api.send('mem-delete', m.id);
+    tools.append(del, cp); c.append(t, body, tools); list.append(c);
+  }
+}
+f.oninput = render; api.on('mem-data', (d) => { all = d; render(); }); api.send('mem-list');
+</script></body></html>
