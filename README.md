@@ -4,6 +4,8 @@ A tiny pixel crab-bot that lives on your Mac desktop, in the spirit of 90s "scre
 It notices when you leave, nags you to stand up, dances to music, reacts to claps and waves, keeps a pomodoro,
 follows your Claude Code sessions, and can look at a piece of your screen and suggest a reply.
 
+**[Try the live demo →](https://alexsmx.github.io/pinchy/)** (a simulation in your browser; nothing to install)
+
 Everything it senses is processed **on your Mac**. Camera frames and audio are never stored or sent anywhere.
 
 ## Requirements
