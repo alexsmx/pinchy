@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pinchy, a desktop screenmate for your Mac</title>
+<meta name="description" content="A tiny pixel crab-bot that lives on your Mac desktop. Notices when you leave, reacts to claps and music, keeps a pomodoro, follows your Claude Code sessions. 100% local.">
+<link rel="icon" href="icon.png">
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="#"><img src="icon.png" alt="" width="28" height="28">Pinchy</a>
+  <nav><a href="#features">Features</a><a href="#install">Install</a><a class="gh" href="https://github.com/alexsmx/pinchy">GitHub</a></nav>
+</header>
+
+<main>
+<section class="hero">
+  <h1>A tiny crab-bot that lives on your Mac.</h1>
+  <p class="lede">Pinchy is a desktop screenmate. He notices when you leave, jumps when you clap, dances to your music, nags you to stand up and keeps an eye on your Claude Code sessions. Everything runs on your machine.</p>
+
+  <div id="stage" aria-label="Simulated desktop with Pinchy">
+    <div class="menubar"><span><b>Desk</b>File&nbsp;&nbsp;Edit&nbsp;&nbsp;View</span><span>🦀&nbsp;&nbsp;<span id="clock">Tue 10:42</span></span></div>
+    <div class="win editor" id="editor"><div class="bar"><i></i><i></i><i></i><span>notes.txt</span></div>
+      <div class="body"><p style="width:72%"></p><p style="width:54%"></p><p style="width:83%"></p><p style="width:40%"></p><p style="width:66%"></p><p class="caret" style="width:30%"></p></div></div>
+    <div class="win chatwin" id="chatwin"><div class="bar"><i></i><i></i><i></i><span>Messages</span></div>
+      <div class="body"><div class="who">Mara</div><div class="msg" id="msg">Ramen on Friday? 7pm at the usual place 🍜</div></div></div>
+    <div id="sel"></div>
+    <div id="pet">
+      <canvas id="c"></canvas>
+      <div id="bubble"><div id="robo"></div><div id="cap"></div></div>
+      <button id="pomo" title="Start a pomodoro"><span class="face"></span><span id="pomon">25</span></button>
+      <button id="look" title="Show Pinchy something on the screen"><i></i></button>
+      <button id="hit" title="Poke Pinchy" aria-label="Poke Pinchy"></button>
+    </div>
+    <div id="popup" hidden>
+      <div class="ptitle"><b>Pinchy suggests</b><button id="pclose" aria-label="Close">×</button></div>
+      <div class="pshot">Ramen on Friday? 7pm at the usual place 🍜</div>
+      <div id="replies"></div>
+    </div>
+    <div id="tourcap"></div>
+  </div>
+
+  <div class="panel">
+    <div class="row main">
+      <button class="primary" id="tour">▶ Play the tour</button>
+      <label class="snd"><input type="checkbox" id="snd" checked> Sound</label>
+      <div class="camtile" id="camtile" title="Stand-in for your webcam"><div class="person"></div><span id="camtxt">camera: you're here</span></div>
+    </div>
+    <div class="row"><span class="lbl">You</span>
+      <button data-act="clap">Clap</button><button data-act="clap2">Clap twice</button><button data-act="wave">Wave</button>
+      <button data-act="toss">Scroll up</button><button data-act="type">Type</button><button data-act="music">Play music</button>
+      <button data-act="away" id="awaybtn">Walk away</button><button data-act="night" id="nightbtn">Make it night</button></div>
+    <div class="row"><span class="lbl">Pinchy</span>
+      <button data-act="count">Count to 5</button><button data-act="pomo">Pomodoro</button><button data-act="look">Look at my screen</button>
+      <button data-act="cookie">Feed a cookie</button><button data-act="climb">Climb</button><button data-act="claude">Claude task</button><button data-act="sit">Sat too long</button></div>
+    <p class="note">This is a simulation that runs the app's real drawing and sound code. On your Mac, Pinchy reacts to your actual camera, microphone, keyboard and scroll wheel, and he walks over your real windows.</p>
+  </div>
+</section>
+
+<section id="features">
+  <h2>What he does</h2>
+  <div class="cards">
+    <article><h3>Notices you</h3><p>Uses the camera to know you're at your desk. Walk away and he panics and runs laps around the screen; come back and he celebrates. Wave for a jump-spin.</p></article>
+    <article><h3>Hears you</h3><p>One clap makes him jump, two make him spin and dance. A steady beat gets him dancing in tempo, and a noisy room makes him anxious. Say "Pinchy, count to 10".</p></article>
+    <article><h3>Keeps you honest</h3><p>After 50 minutes of sitting he flies to your cursor and demands a stretch. A pomodoro clock sits on his shoulder and blinks if you haven't started one.</p></article>
+    <article><h3>Looks when asked</h3><p>Click the brackets, drag a box over part of your screen, and he suggests a reply, explains it, or remembers it for later. Answers come with a Copy button.</p></article>
+    <article><h3>Follows Claude Code</h3><p>Optional hooks tell him when Claude starts, is working, needs you or has finished, and how much of your usage limit is left.</p></article>
+    <article><h3>Has a life</h3><p>Crawls up walls and across the ceiling, peeks at your keyboard when you type, gets tossed by your scroll wheel, gets sleepy at night and hungry for cookies.</p></article>
+  </div>
+</section>
+
+<section id="private">
+  <h2>Private by design</h2>
+  <div class="split">
+    <ul class="ticks">
+      <li>Camera frames and audio are analysed in memory and never stored or sent anywhere.</li>
+      <li>No account, no API key, no cloud service.</li>
+      <li>Typing is detected by timing only, never which keys.</li>
+      <li>Screenshots are taken only when you click the brackets, and stay on your Mac.</li>
+    </ul>
+    <table>
+      <tr><th>Runs locally</th><th>For</th></tr>
+      <tr><td>MediaPipe pose, face, gestures</td><td>presence and waves</td></tr>
+      <tr><td>Whisper tiny</td><td>voice commands</td></tr>
+      <tr><td>Ollama: qwen2.5 1.5b <em>(optional)</em></td><td>captions and chat</td></tr>
+      <tr><td>Ollama: qwen2.5vl 3b <em>(optional)</em></td><td>screenshot answers</td></tr>
+    </table>
+  </div>
+</section>
+
+<section id="install">
+  <h2>Install</h2>
+  <p>You need an Apple Silicon Mac and <a href="https://nodejs.org">Node.js</a> 20 or newer. <a href="https://ollama.com/download">Ollama</a> is optional: without it Pinchy uses built-in lines, and chat and screenshot answers are off. Claude Code is optional too.</p>
+  <div class="code"><button id="copy">Copy</button><pre id="cmds">git clone https://github.com/alexsmx/pinchy.git && cd pinchy
+npm install          # downloads the camera models (14 MB)
+npm run setup        # checks everything, offers the Ollama models
+npm run install-app  # builds and installs Pinchy.app</pre></div>
+  <p>Then look for the 🦀 in your menu bar. Full details are in the <a href="https://github.com/alexsmx/pinchy#readme">README</a>.</p>
+</section>
+</main>
+
+<footer>
+  <p>MIT licensed. Pinchy is a fan project and is not affiliated with or endorsed by Anthropic.</p>
+</footer>
+<script type="module" src="demo.js"></script>
+</body>
+</html>

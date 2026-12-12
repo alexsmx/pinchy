@@ -13,7 +13,9 @@
     "dist": "electron-builder --mac dir --arm64",
     "install-app": "npm run dist && node scripts/install-app.js",
     "setup": "node scripts/setup.js",
-    "build:native": "mkdir -p bin && swiftc -O native/winlist.swift -o bin/winlist"
+    "build:native": "mkdir -p bin && swiftc -O native/winlist.swift -o bin/winlist",
+    "docs:sync": "cp renderer/pet.js renderer/voice.js docs/",
+    "docs:serve": "python3 -m http.server 8765 --directory docs"
   },
   "dependencies": {
     "@huggingface/transformers": "^4.3.2",
