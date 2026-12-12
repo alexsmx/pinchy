@@ -14,7 +14,7 @@ Everything it senses is processed **on your Mac**. Camera frames and audio are n
 
 ## Install
 ```
-git clone <this repo> pinchy && cd pinchy
+git clone https://github.com/alexsmx/pinchy.git && cd pinchy
 npm install            # also downloads the camera models (14 MB) and prints a checklist
 npm run setup          # checks everything; offers to download the Ollama models
 npm start              # try it
