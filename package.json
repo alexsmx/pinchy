@@ -15,7 +15,7 @@
     "setup": "node scripts/setup.js",
     "build:native": "mkdir -p bin && swiftc -O native/winlist.swift -o bin/winlist",
     "docs:sync": "cp renderer/pet.js renderer/voice.js docs/",
-    "docs:serve": "python3 -m http.server 8765 --directory docs"
+    "docs:serve": "python3 -m http.server 47800 --bind 127.0.0.1 --directory docs"
   },
   "dependencies": {
     "@huggingface/transformers": "^4.3.2",
